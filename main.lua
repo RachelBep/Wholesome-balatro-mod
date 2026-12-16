@@ -58,7 +58,17 @@ function G.FUNCS.your_collection_Banes()
       })
   }
 end
-
+SMODS.current_mod.custom_card_areas = function(game)
+  game.banes = CardArea(
+      4.75, -3,
+      1.5*G.CARD_W, --it might be better to have a variable for this elsewhere but for now i dont need it
+      .5*G.CARD_W,
+      {card_limit = 3, type = 'joker', highlight_limit = 0, card_w=1})
+  game.bane_bank = CardArea(
+      0, 0,
+      0, 0,
+      {card_limit = 500, type = 'discard'})
+end
 
 
 

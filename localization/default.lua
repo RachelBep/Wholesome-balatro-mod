@@ -58,6 +58,8 @@ return {
       v_who_overstock_minus = { name = 'Overstock Minus', text = { '{C:attention}+#1#{} card slots available in initial shop', "{C:inactive}(Before rerolls)"} },
       v_who_tarot_reading = { name = 'Tarot Reading', text = { 'Tarot cards give passive abilities',' while in your consumable area'} },
       v_who_premium_stock = { name = 'Premium Stock', text = { 'A future shop will contain','a {C:legendary,E:1}Legendary{} Joker','{C:inactive}(Dont miss it)'} },
+      v_who_grind = { name = 'Grind', text = { 'You may grind away {C:dark_edition}Foil{},', '{C:dark_edition}Holographic{},and {C:dark_edition}Polychrome{} editions', 'from Jokers to increase their', ' values by {C:attention}X#1#{}, {C:attention}X#2#{}, or {C:attention}X#3#{}.', '{C:inactive,s:0.75}(You cannot grind a joker twice){}'} },
+      v_who_frequent_buyer = { name = 'Frequent Buyer', text = { 'Visit an {C:attention}additional shop{}', 'after each Boss Blind'} },
     },
     Bane = {
       bane_who_radio = { name = 'Raidō', text = { '{X:mult,C:white}X#1#{} {C:mult}Mult{}'} },
@@ -74,6 +76,7 @@ return {
   misc = {
     dictionary = {
       who_Bane_badge = "Bane",
+      who_b_grind = "Grind",
       who_Bane_Collection_desc = {'Banes can be applied to blinds if your', 'curse gets too high in a run.'},
       who_blind_select_banes = "Banes:",
       who_ansuz_msg = "Fall",

@@ -619,3 +619,98 @@ SMODS.Voucher:take_ownership('v_overstock_plus',
     return not G.GAME.used_vouchers["v_who_premium_stock"]
   end,
 }, true)
+
+function Wholesome.findVoucher(key)
+  for i, vouch in ipairs(G.vouchers.cards) do
+    if vouch.config.center_key == key then
+      return vouch
+
+    end
+
+  end
+  return "cock"
+end
+
+G.FUNCS.can_grind = function(e)
+	local card = e.config.ref_table
+	if
+		not (G.CONTROLLER.locked or (G.GAME.STOP_USE and G.GAME.STOP_USE > 0))
+		and not G.SETTINGS.paused
+		and card.area.config.type ~= "shop" and not card.ability.who_grinded
+	then
+		e.config.colour = G.C.RED
+		e.config.button = "grind"
+		e.states.visible = true
+	else
+		e.config.colour = G.C.UI.BACKGROUND_INACTIVE
+		e.config.button = nil
+		if card.area.config.type == "shop" then
+			e.states.visible = false
+		end
+	end
+end
+
+G.FUNCS.grind = function(e)
+	local card = e.config.ref_table
+  voucher = Wholesome.findVoucher("v_who_grind")
+  vmult = 9999
+  vmult = voucher.ability.extra[card.edition.key] or vmult
+  Cryptid.manipulate(card, {value = vmult})
+  card.ability.who_grinded = true
+  card:set_edition(nil)
+  card:juice_up()
+  card:higlight(false)
+
+end
+
+SMODS.Voucher {
+  key = 'grind',
+  atlas = 'vouchers',
+  pos = { x=4, y = 1},
+  unlocked = true,
+  discovered = true,
+  	in_pool = function(self,args)
+      return not G.GAME.used_vouchers["v_glow_up"]
+    end,
+  requires = {'v_hone'},
+config = { extra = { e_foil = 1.25, e_holo = 1.5, e_polychrome=1.75} },
+  loc_vars = function(self, info_queue, card)
+		return { vars = { card.ability.extra.e_foil, card.ability.extra.e_holo, card.ability.extra.e_polychrome } }
+	end,
+}
+
+SMODS.Voucher:take_ownership('v_antimatter',
+{
+  in_pool = function(self,args)
+    return not G.GAME.used_vouchers["v_who_apophnia"]
+  end,
+}, true)
+
+
+SMODS.Voucher {
+  key = 'frequent_buyer',
+  atlas = 'vouchers',
+  pos = { x=3, y = 1},
+  unlocked = true,
+  discovered = true,
+  	in_pool = function(self,args)
+      return not G.GAME.used_vouchers["v_liquidation"]
+    end,
+  requires = {'v_clearance_sale'},
+  config = {extra = {spent = {}}},
+  calculate = function(self, card, context)
+    if context.ending_shop then
+       if Wholesome.get_current_shop() == "Boss" and not card.ability.extra.spent[G.GAME.round_resets.ante] then
+          G.GAME.who.repeat_shop = true
+          card.ability.extra.spent[G.GAME.round_resets.ante] = true
+       end
+   end
+ end
+}
+
+SMODS.Voucher:take_ownership('v_liquidation',
+{
+  in_pool = function(self,args)
+    return not G.GAME.used_vouchers["v_who_frequent_buyer"]
+  end,
+}, true)

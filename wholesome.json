@@ -9,7 +9,8 @@
 	"priority": 3,
 	"version": "0.0.1",
 	"dependencies": [
-    "Steamodded (>=1.*)",
-		"Lovely (>=0.6)",
+    "Steamodded (>=1.0.0~BETA-1221a)",
+		"Lovely (>=0.9)",
+		"Cryptlib (>=1.3)"
   ],
 }

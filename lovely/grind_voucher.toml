@@ -1,0 +1,43 @@
+[manifest]
+version = "1.0.0"
+dump_lua = true
+priority = 2
+
+
+[[patches]]
+[patches.pattern]
+target = "functions/UI_definitions.lua"
+pattern = '''local use = nil'''
+position = "after"
+payload = '''
+local grind = nil
+if (card.area and card.area.config.type == 'joker' and G.GAME.used_vouchers["v_who_grind"] and card.edition and (card.edition.key == "e_foil" or card.edition.key == "e_holo" or card.edition.key == "e_polychrome")) then
+  grind = {n=G.UIT.C, config={align = "cr"}, nodes={
+    {n=G.UIT.C, config={ref_table = card, align = "cr",padding = 0.1, r=0.08, minw = 1.25, hover = true, shadow = true, colour = G.C.UI.BACKGROUND_INACTIVE, one_press = true, button = "grind", func = "can_grind",}, nodes={
+      {n=G.UIT.B, config = {w=0.1,h=0.6}},
+      {n=G.UIT.C, config={align = "tm"}, nodes={
+        {n=G.UIT.R, config={align = "cm", maxw = 1.25}, nodes={
+          {n=G.UIT.T, config={text = localize('who_b_grind'),colour = G.C.UI.TEXT_LIGHT, scale = 0.4, shadow = true}}
+        }}
+      }}
+    }},
+  }}
+end
+'''
+match_indent = true
+times = 1
+
+[[patches]]
+[patches.pattern]
+target = "functions/UI_definitions.lua"
+pattern = '''{n=G.UIT.R, config={align = 'cl'}, nodes={
+  use
+}},'''
+position = "after"
+payload = '''
+{n=G.UIT.R, config={align = 'cl'}, nodes={
+  grind
+}},
+'''
+match_indent = true
+times = 1

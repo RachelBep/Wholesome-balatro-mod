@@ -19,6 +19,7 @@
     round_reset_bane_value = {},
     banes_down = false,
     witch_rarity = 1,
+    repeat_shop = false,
   },
   '''
   match_indent = true

@@ -83,24 +83,6 @@ end
 match_indent = true
 times = 1
 
-[[patches]]
-[patches.pattern]
-target = '''game.lua'''
-pattern = '''self.jokers = CardArea('''
-position = "before"
-payload = '''
-self.banes = CardArea(
-    4.75, -3,
-    1.5*G.CARD_W, --it might be better to have a variable for this elsewhere but for now i dont need it
-    .5*G.CARD_W,
-    {card_limit = 3, type = 'joker', highlight_limit = 0, card_w=1})
-self.bane_bank = CardArea(
-    0, 0,
-    0, 0,
-    {card_limit = 500, type = 'discard'})
-'''
-match_indent = true
-times = 1
 
 [[patches]]
 [patches.pattern]
